@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="data:," />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ZHAO · Private Library</title>
+    <script type="module" crossorigin src="./assets/index-D-2xxqGY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DS0GVg4P.css">
+  </head>
+  <body>
+    <canvas id="studio" hidden></canvas>
+    <main id="home">
+      <header>
+        <strong
+          ><svg
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 30Q11 25 3 25V7Q11 7 18 12Q25 7 33 7V25Q25 25 18 30ZM18 12V30M7 4Q15 6 18 12Q21 6 29 4M7 11V21Q12 21 15 24M29 11V21Q24 21 21 24"
+            /></svg
+          >ZHAO</strong
+        >
+        <button id="trial"><i data-lucide="book-open"></i>Preview</button>
+        <label
+          ><i data-lucide="search"></i
+          ><input
+            id="query"
+            placeholder="Search your library"
+            aria-label="Search your library"
+        /></label>
+        <button id="folder" title="New Collection" aria-label="New Collection">
+          <i data-lucide="folder-plus"></i><span>New Collection</span>
+        </button>
+        <button class="primary" id="add">
+          <i data-lucide="plus"></i>Import Book
+        </button>
+      </header>
+      <input
+        type="file"
+        hidden
+        multiple
+        accept=".pdf,.txt,.epub"
+        id="files"
+      /><input type="file" hidden webkitdirectory id="dirs" />
+      <section>
+        <div class="heading">
+          <h1>Library</h1>
+          <small id="count"></small>
+          <div class="finishes" aria-label="Room palette">
+            <button data-finish="oak" title="Ivory"></button>
+            <button data-finish="sage" title="Sage"></button>
+            <button data-finish="dusk" title="Walnut"></button>
+          </div>
+        </div>
+        <nav>
+          <button data-tab="all" class="active">Library</button
+          ><button data-tab="recent">Recently Read</button
+          ><button data-tab="fav">Favorites</button> <span></span
+          ><select id="group" aria-label="Collection"></select
+          ><select id="order" aria-label="Sort">
+            <option>Recently Added</option>
+            <option>Title</option>
+            <option>Reading Progress</option>
+          </select>
+          <button id="layout" title="Switch view">
+            <i data-lucide="list"></i>View
+          </button>
+        </nav>
+        <div id="gallery" hidden>
+          <div id="edition"></div>
+          <div id="subtitle"></div>
+          <div id="names" aria-label="Books"></div>
+          <div id="controls">
+            <button id="earlier" title="Previous book">
+              <i data-lucide="arrow-left"></i></button
+            ><span id="sequence"></span
+            ><button id="later" title="Next book">
+              <i data-lucide="arrow-right"></i></button
+            ><button id="readNow">
+              Open Book <i data-lucide="arrow-up-right"></i></button
+            ><button id="manage" title="Book options">•••</button>
+          </div>
+        </div>
+        <div id="shelf"></div>
+        <footer>
+          <i data-lucide="hard-drive"></i>Stored locally · PDF, EPUB &amp; TXT
+        </footer>
+      </section>
+    </main>
+    <main id="reader" hidden>
+      <div class="tools top">
+        <div class="pod">
+          <button id="back" title="Back to library">
+            <i data-lucide="arrow-left"></i>
+          </button>
+          <button id="contents" title="Contents and bookmarks">
+            <i data-lucide="list"></i>
+          </button>
+          <button id="find" title="Search in book">
+            <i data-lucide="search"></i>
+          </button>
+        </div>
+        <b id="title"></b>
+        <div class="pod">
+          <button id="bookmark" title="Bookmark page">
+            <i data-lucide="bookmark"></i>
+          </button>
+          <button id="details" title="Book information">
+            <i data-lucide="info"></i>
+          </button>
+          <button id="pin" title="Pin toolbar">
+            <i data-lucide="pin"></i>
+          </button>
+          <button id="settings" title="Settings">
+            <i data-lucide="settings-2"></i>
+          </button>
+        </div>
+      </div>
+      <div id="view"><div id="paper"></div></div>
+      <aside hidden id="panel">
+        <button id="dismiss" title="Close"><i data-lucide="x"></i></button>
+        <h2 id="panelTitle"></h2>
+        <div id="preferences" hidden>
+          <button id="spread" title="Single or double page">
+            <i data-lucide="book-open"></i>
+          </button>
+          <button id="minus" title="Zoom out">
+            <i data-lucide="zoom-out"></i>
+          </button>
+          <button id="plus" title="Zoom in">
+            <i data-lucide="zoom-in"></i>
+          </button>
+          <button id="save" title="Save annotated page as PNG">
+            <i data-lucide="download"></i>
+          </button>
+        </div>
+        <form id="findForm" hidden>
+          <input
+            id="term"
+            placeholder="Search this book"
+            type="search"
+          /><button>Search</button>
+        </form>
+        <div id="results"></div>
+      </aside>
+      <div class="tools bottom">
+        <button id="prev" title="Previous page">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <input id="num" type="number" min="1" aria-label="Page number" /><span
+          id="total"
+        ></span>
+        <button id="next" title="Next page">
+          <i data-lucide="chevron-right"></i></button
+        ><span class="sep"></span>
+        <button data-mode="move" class="active" title="Pan or turn">
+          <i data-lucide="hand"></i>
+        </button>
+        <button data-mode="ink" title="Pen">
+          <i data-lucide="pen-tool"></i>
+        </button>
+        <button data-mode="pencil" title="Pencil">
+          <i data-lucide="pencil"></i>
+        </button>
+        <button data-mode="marker" title="Yellow highlighter">
+          <i data-lucide="highlighter"></i>
+        </button>
+        <button data-mode="pink" title="Pink highlighter">
+          <i data-lucide="highlighter"></i>
+        </button>
+        <input type="color" id="color" aria-label="Ink color" />
+        <button data-mode="eraser" title="Eraser">
+          <i data-lucide="eraser"></i>
+        </button>
+        <button id="undo" title="Undo"><i data-lucide="undo-2"></i></button>
+      </div>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <button style="float: right" aria-label="Close">×</button>
+        <h3></h3>
+        <button id="star"></button
+        ><button id="remove">Remove from library</button>
+      </form>
+    </dialog>
+    <output hidden></output>
+  </body>
+</html>
